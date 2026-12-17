@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: qr-pdf-print
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --bind 0.0.0.0:$PORT app:app
+    disk:
+      name: qrprintdata
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: DB_PATH
+        value: /var/data/printjobs.db

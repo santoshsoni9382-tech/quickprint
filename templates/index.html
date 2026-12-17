@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Online PDF Printing</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main class="card"><div class="brand">🖨️ <span>SMART PRINT</span></div><h1>Online PDF Printing</h1><p class="muted">PDF अपलोड करें, पेज चुनें और OTP सत्यापन के बाद प्रिंट प्राप्त करें।</p>
+<section id="step1"><label>PDF फाइल चुनें</label><input id="pdf" type="file" accept="application/pdf"><p id="fileinfo" class="muted"></p>
+<div id="settings" hidden><label>कौन-से पेज प्रिंट करने हैं?</label><input id="pages" placeholder="उदाहरण: 1-5,8,10-12"><small id="pagehelp"></small>
+<div class="two"><div><label>Copies</label><input id="copies" type="number" min="1" max="10" value="1"></div><div><label>Print Type</label><select id="color"><option value="bw">Black & White</option><option value="color">Colour</option></select></div></div>
+</section>
+
+<label>Mobile Number (Optional)</label>
+<input id="mobile" placeholder="Enter Mobile Number">
+
+<label>Print Confirmation</label>
+<input type="checkbox" id="confirm">
+I confirm my print request.
+<button type="button" onclick="createPrintJob()">
+    Confirm & Print
+</button>
+
+<section id="step3" hidden><h2>Print Request भेज दी गई!</h2><p id="jobinfo"></p><p id="status" class="status">प्रिंट कतार की प्रतीक्षा...</p></section>
+<div id="msg" role="status"></div><footer>सहायता के लिए प्रिंट काउंटर से संपर्क करें।</footer></main><script src="/static/app.js"></script></body></html>
